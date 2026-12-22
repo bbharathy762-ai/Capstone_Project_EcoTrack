@@ -3,8 +3,11 @@ import React, { useEffect, useMemo, useState } from "react";
 import "./App.css";
 import { LocationPicker, ReportsMap } from "./MapComponents";
 
-const API = "http://localhost:5000/api";
-const SERVER = "http://localhost:5000";
+const SERVER = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
+
+const API = `${SERVER}/api`;
 
 const translations = {
   English: {
